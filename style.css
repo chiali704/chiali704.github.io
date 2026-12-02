@@ -1,0 +1,734 @@
+:root {
+    --bg-base: #131620; /* 深邃夜空藍灰，乾淨不濁 */
+    --glass-bg: rgba(255, 255, 255, 0.05); /* 極簡冷白半透明玻璃 */
+    --glass-hover: rgba(255, 255, 255, 0.09);
+    --glass-border: rgba(255, 255, 255, 0.14); /* 俐落的細白微光邊框 */
+    --accent-purple: #f3c6d8; /* 柔和玫瑰粉金，呼應上方花朵 */
+    --accent-btn: #f3c6d8;
+    --text-main: #f8fafc; /* 純淨雪白 */
+    --text-muted: #94a3b8; /* 質感冷灰銀，閱讀更清晰 */
+    --font-serif: 'Noto Serif TC', serif;
+    --font-sans: 'Noto Sans TC', sans-serif;
+    --font-script: 'Cormorant Garamond', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 17px;
+}
+
+body {
+    background-color: var(--bg-base);
+    /* 深藍夜空底色，只在角落透出一絲極淡的玫瑰星雲光澤 */
+    background-image: 
+        radial-gradient(circle at 85% 20%, rgba(219, 148, 184, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(99, 125, 184, 0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #161925 0%, #11131c 100%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s ease;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    /* 加上頂部微弱白光 inset，做出玻璃立體厚度 */
+    box-shadow: 
+        0 12px 32px rgba(16, 10, 22, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.section-block {
+    padding: 36px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.section-header {
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+}
+
+.section-header.space-between {
+    justify-content: space-between;
+}
+
+.title-with-ornament {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.section-header h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.script-accent {
+    font-family: var(--font-script);
+    font-style: italic;
+    font-size: 1.65rem;
+    color: var(--accent-purple);
+    margin-left: 8px;
+    font-weight: 500;
+}
+
+/* 找到 .ornament-line，把 rgba(235, 208, 240, 0.45) 改成新的玫瑰金或微白光 */
+.ornament-line {
+    display: inline-flex;
+    align-items: center;
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(to right, rgba(243, 198, 216, 0.45), transparent);
+    position: relative;
+}
+
+
+.ornament-line i {
+    font-size: 0.55rem;
+    color: var(--accent-purple);
+    background: var(--bg-base);
+    padding: 0 6px;
+    margin-left: 70px;
+}
+
+/* =========================================
+   導覽列 (Navbar)
+   ========================================= */
+.navbar {
+    padding: 18px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    /* 改成與新背景一致的深藍灰半透明 */
+    background: linear-gradient(to bottom, rgba(19, 22, 32, 0.85), rgba(19, 22, 32, 0));
+    backdrop-filter: blur(8px);
+}
+
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.35rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo i {
+    color: var(--accent-purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 0.98rem;
+    color: #e2d5e8;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+.btn-resume {
+    background: var(--accent-btn);
+    color: #261b2e;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: 0.3s ease;
+}
+
+.btn-resume:hover {
+    background: #e6c2ed;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   主視覺區 (Hero Section - 人物延伸至技能區淡化消失)
+   ========================================= */
+.hero {
+    min-height: 62vh;
+    display: flex;
+    align-items: center;
+    padding: 105px 0 40px;
+    position: relative;
+}
+
+/* 獨立背景圖層：向下延伸覆蓋到我的技能區塊，並透過 mask-image 柔和漸變消失 */
+.hero-bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 145%;
+    z-index: 0;
+    pointer-events: none;
+    background: 
+        linear-gradient(to right, rgba(19, 22, 32, 0.78) 0%, rgba(19, 22, 32, 0.35) 48%, rgba(19, 22, 32, 0.05) 100%),
+        url('hero-bg.png') center 8% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.95) 55%, rgba(0, 0, 0, 0.4) 80%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.95) 55%, rgba(0, 0, 0, 0.4) 80%, rgba(0, 0, 0, 0) 100%);
+}
+
+.hero-container {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text {
+    max-width: 560px;
+}
+
+.script-subtitle {
+    font-family: var(--font-script);
+    font-style: italic;
+    font-size: 1.75rem;
+    color: var(--accent-purple);
+    margin-bottom: 6px;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: 4.4rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 20px rgba(34, 22, 42, 0.45);
+}
+
+.hero-role {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 500;
+    color: #efe4f5;
+    margin-bottom: 18px;
+}
+
+.hero-desc {
+    color: #e3d5eb;
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 28px;
+    border: 1px solid rgba(235, 208, 240, 0.55);
+    border-radius: 50px;
+    font-size: 0.98rem;
+    background: rgba(66, 53, 76, 0.45);
+    backdrop-filter: blur(8px);
+}
+
+.btn-outline:hover {
+    background: rgba(223, 184, 230, 0.25);
+    border-color: var(--accent-purple);
+    transform: translateX(4px);
+}
+
+/* =========================================
+   我的技能 (Skills - 疊加在淡化的人物背景之上)
+   ========================================= */
+.skills-section {
+    position: relative;
+    padding: 10px 0 36px;
+    z-index: 2;
+}
+
+.section-header-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.section-header-line h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    text-shadow: 0 2px 12px rgba(34, 22, 42, 0.6);
+}
+
+.section-header-line .line {
+    height: 1px;
+    flex: 1;
+    max-width: 240px;
+    background: linear-gradient(to right, transparent, rgba(235, 208, 240, 0.5), transparent);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+    text-align: center;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s ease;
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
+}
+
+.skill-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(19, 22, 32, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    color: var(--text-main);
+    position: relative;
+    box-shadow: 0 0 24px rgba(243, 198, 216, 0.12);
+    transition: 0.3s ease;
+}
+
+.skill-circle::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 1px solid rgba(235, 208, 240, 0.25);
+}
+
+.skill-item:hover .skill-circle {
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 30px rgba(223, 184, 230, 0.35);
+    background: rgba(82, 66, 94, 0.72);
+}
+
+.skill-item p {
+    font-size: 0.92rem;
+    color: #e6d9ed;
+    line-height: 1.45;
+    text-shadow: 0 2px 8px rgba(34, 22, 42, 0.6);
+}
+
+.bottom-divider {
+    margin-top: 32px;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(to right, transparent, rgba(235, 208, 240, 0.32), transparent);
+}
+
+/* =========================================
+   作品集 (Projects 三欄橫向卡片)
+   ========================================= */
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.3s ease;
+}
+
+.btn-text:hover {
+    color: var(--accent-purple);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column; /* 改為上下垂直排列，才能放寬幅截圖 */
+    padding: 18px;
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    background: var(--glass-hover);
+    border-color: rgba(243, 198, 216, 0.45);
+    transform: translateY(-5px);
+}
+
+.project-card.hidden {
+    display: none;
+}
+
+/* 上方截圖預覽框 */
+.project-preview {
+    width: 100%;
+    height: 165px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(19, 22, 32, 0.6);
+}
+
+.project-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-preview img {
+    transform: scale(1.05); /* 滑鼠移過去圖片微放大 */
+}
+
+.project-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-info h4 {
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.project-info p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 12px;
+    flex: 1; /* 讓描述自動撐開，確保每張卡片底部按鈕對齊 */
+}
+
+.tech-stack {
+    font-size: 0.8rem;
+    color: var(--accent-purple);
+    margin-bottom: 16px;
+    display: block;
+}
+
+/* 底部雙按鈕排版 */
+.project-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.btn-card-primary, .btn-card-outline {
+    flex: 1;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: 0.25s ease;
+}
+
+.btn-card-primary {
+    background: var(--accent-btn);
+    color: #161925;
+    font-weight: 600;
+}
+
+.btn-card-primary:hover {
+    background: #f8dce7;
+}
+
+.btn-card-outline {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-main);
+}
+
+.btn-card-outline:hover {
+    border-color: var(--accent-purple);
+    color: var(--accent-purple);
+    background: rgba(243, 198, 216, 0.1);
+}
+
+
+/* =========================================
+   關於我 (About Me)
+   ========================================= */
+.about-card {
+    padding: 32px 36px;
+}
+
+.about-text {
+    font-size: 1rem;
+    color: #ebe0f0;
+    line-height: 1.85;
+    margin-bottom: 22px;
+}
+
+.about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(243, 198, 216, 0.28);
+}
+
+.tag-pill i {
+    font-size: 0.65rem;
+    color: var(--accent-purple);
+}
+
+/* =========================================
+   學習歷程 (Learning Journey 垂直時間軸)
+   ========================================= */
+.timeline {
+    position: relative;
+    padding-left: 34px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 12px;
+    bottom: 12px;
+    width: 1.5px;
+    background: linear-gradient(to bottom, var(--accent-purple), rgba(223, 184, 230, 0.2));
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -33px;
+    top: 24px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-purple);
+    box-shadow: 0 0 12px var(--accent-purple);
+}
+
+.timeline-card {
+    padding: 24px 30px;
+    transition: 0.3s ease;
+}
+
+.timeline-card:hover {
+    border-color: rgba(235, 208, 240, 0.45);
+    transform: translateX(4px);
+}
+
+.timeline-date {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--accent-purple);
+    margin-bottom: 6px;
+}
+
+.timeline-card h4 {
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.timeline-card p {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+}
+
+/* =========================================
+   頁尾 (Footer)
+   ========================================= */
+.footer {
+    margin-top: 40px;
+    padding: 28px 0 40px;
+    border-top: 1px solid rgba(235, 208, 240, 0.14);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+.social-links {
+    display: flex;
+    gap: 24px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.social-links a:hover {
+    color: var(--accent-purple);
+}
+
+/* =========================================
+   彈窗 (Modal)
+   ========================================= */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 13, 20, 0.82);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 500px;
+    width: 100%;
+    padding: 34px;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    font-size: 1.6rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: #fff;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(223, 184, 230, 0.2);
+    color: var(--accent-purple);
+    border-radius: 50px;
+    font-size: 0.84rem;
+    margin-bottom: 12px;
+}
+
+.modal-content h3 {
+    font-size: 1.45rem;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   響應式設計 (RWD)
+   ========================================= */
+@media (max-width: 960px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .nav-links {
+        display: none;
+    }
+    .hero-bg-layer {
+        background-position: 72% 8%;
+    }
+    .hero-title {
+        font-size: 3.1rem;
+    }
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-content {
+        flex-direction: column;
+        gap: 14px;
+    }
+}

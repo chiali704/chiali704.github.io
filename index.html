@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李佳麗 | Full Stack Developer 個人作品集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-feather-pointed"></i> FixFlow
+            </a>
+            <nav class="nav-links">
+                <a href="#home">首頁</a>
+                <a href="#skills">技能專長</a>
+                <a href="#projects">作品集</a>
+                <a href="#about">關於我</a>
+                <a href="#journey">學習歷程</a>
+            </nav>
+            <button id="downloadResumeBtn" class="btn-resume">
+                下載履歷 <i class="fa-solid fa-download"></i>
+            </button>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-bg-layer"></div>
+        <div class="container hero-container">
+            <div class="hero-text">
+                <p class="script-subtitle">Dream • Code • Create</p>
+                <h1 class="hero-title">李佳麗</h1>
+                <h2 class="hero-role">Full Stack Developer</h2>
+                <p class="hero-desc">
+                    將想像化為現實。<br>
+                    用設計與技術，打造更美好的數位世界。
+                </p>
+                <a href="#projects" class="btn-outline">
+                    探索我的作品 <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <div class="section-header-line">
+                <span class="line"></span>
+                <h3>我的技能 <span class="script-accent">Skills</span></h3>
+                <span class="line"></span>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-circle"><i class="fa-brands fa-html5"></i></div>
+                    <p>HTML / CSS<br>JavaScript</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-circle"><i class="fa-solid fa-database"></i></div>
+                    <p>PHP<br>MySQL</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-circle"><i class="fa-solid fa-pen-nib"></i></div>
+                    <p>UI/UX 設計</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-circle"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <p>Flutter</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-circle"><i class="fa-brands fa-git-alt"></i></div>
+                    <p>Git / GitHub</p>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-circle"><i class="fa-solid fa-layer-group"></i></div>
+                    <p>Photoshop<br>Illustrator</p>
+                </div>
+            </div>
+
+            <div class="bottom-divider"></div>
+        </div>
+    </section>
+
+    <section id="projects" class="section-block">
+        <div class="container">
+            <div class="section-header space-between">
+                <div class="title-with-ornament">
+                    <h3>作品集 <span class="script-accent">Projects</span></h3>
+                    <span class="ornament-line"><i class="fa-solid fa-diamond"></i></span>
+                </div>
+                <button id="toggleMoreProjects" class="btn-text">
+                    查看全部 <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- 作品 1：FixFlow 企業管理系統 -->
+                <article class="project-card glass-panel">
+                    <div class="project-preview">
+                        <img src="fixflow-preview.png" alt="FixFlow 企業管理系統畫面">
+                    </div>
+                    <div class="project-info">
+                        <h4>FixFlow 企業管理系統</h4>
+                        <p>專為中小型製造業設計的管理平台，整合訂單追蹤與資料庫架構，提升跨部門協作效率。</p>
+                        <span class="tech-stack">PHP • MySQL • JS</span>
+                        <div class="project-actions">
+                            <a href="https://github.com" target="_blank" class="btn-card-primary">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> 系統展示
+                            </a>
+                            <a href="https://github.com" target="_blank" class="btn-card-outline">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 作品 2：課堂作業系統 -->
+                <article class="project-card glass-panel">
+                    <div class="project-preview">
+                        <img src="homework-preview.png" alt="課堂作業系統畫面">
+                    </div>
+                    <div class="project-info">
+                        <h4>課堂作業系統</h4>
+                        <p>結合後端資料庫表單、會員登入驗證與 CRUD 動態功能實作，展現完整的全端開發邏輯。</p>
+                        <span class="tech-stack">HTML • PHP • MySQL</span>
+                        <div class="project-actions">
+                            <a href="https://github.com" target="_blank" class="btn-card-primary">
+                                <i class="fa-solid fa-play"></i> 操作展示
+                            </a>
+                            <a href="https://github.com" target="_blank" class="btn-card-outline">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 作品 3：網站切版練習 -->
+                <article class="project-card glass-panel">
+                    <div class="project-preview">
+                        <img src="layout-preview.png" alt="網站切版練習畫面">
+                    </div>
+                    <div class="project-info">
+                        <h4>網站切版練習</h4>
+                        <p>響應式網頁排版與互動微動畫練習，打造跨裝置視覺體驗與流暢的瀏覽動線。</p>
+                        <span class="tech-stack">HTML • CSS • RWD</span>
+                        <div class="project-actions">
+                            <a href="https://github.com" target="_blank" class="btn-card-primary">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                            </a>
+                            <a href="https://github.com" target="_blank" class="btn-card-outline">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 作品 4：個人攝影與插畫藝廊（預設隱藏，點「查看全部」展開） -->
+                <article class="project-card glass-panel extra-project hidden">
+                    <div class="project-preview">
+                        <img src="gallery-preview.png" alt="個人攝影與插畫藝廊畫面">
+                    </div>
+                    <div class="project-info">
+                        <h4>個人攝影與插畫藝廊</h4>
+                        <p>運用 CSS Grid 瀑布流排版與燈箱預覽功能，展示個人日常攝影與數位繪圖作品。</p>
+                        <span class="tech-stack">JS • CSS Grid • UI</span>
+                        <div class="project-actions">
+                            <a href="https://github.com" target="_blank" class="btn-card-primary">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                            </a>
+                            <a href="https://github.com" target="_blank" class="btn-card-outline">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about" class="section-block">
+        <div class="container">
+            <div class="section-header">
+                <div class="title-with-ornament">
+                    <h3>關於我 <span class="script-accent">About Me</span></h3>
+                    <span class="ornament-line"><i class="fa-solid fa-diamond"></i></span>
+                </div>
+            </div>
+            <div class="about-card glass-panel">
+                <p class="about-text">
+                    熱愛視覺設計與全端開發的創作者。擅長將細膩的界面美學與穩健的 PHP、MySQL 後端架構結合，打造兼具美感與實用價值的數位系統。注重程式碼結構的簡潔與維護性，持續透過實作專案累積解決問題的能力。
+                </p>
+                <div class="about-tags">
+                    <span class="tag-pill"><i class="fa-solid fa-diamond"></i> 視覺與程式兼備</span>
+                    <span class="tag-pill"><i class="fa-solid fa-diamond"></i> 注重使用者體驗</span>
+                    <span class="tag-pill"><i class="fa-solid fa-diamond"></i> 模組化乾淨開發</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey" class="section-block">
+        <div class="container">
+            <div class="section-header">
+                <div class="title-with-ornament">
+                    <h3>學習歷程 <span class="script-accent">Learning Journey</span></h3>
+                    <span class="ornament-line"><i class="fa-solid fa-diamond"></i></span>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass-panel">
+                        <span class="timeline-date">2025 - 至今 • 專題開發</span>
+                        <h4>FixFlow 企業管理系統全端實作</h4>
+                        <p>從系統需求分析、UI/UX 原型設計到 MySQL 關聯式資料庫建置與前後端整合。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass-panel">
+                        <span class="timeline-date">2024 • 核心課程</span>
+                        <h4>動態網頁程式設計與資料庫應用</h4>
+                        <p>完成多項課堂作業系統，掌握 PHP 後端邏輯、表單安全驗證與 Git 版本控制。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card glass-panel">
+                        <span class="timeline-date">2023 • 基礎養成</span>
+                        <h4>網頁設計與前端互動切版練習</h4>
+                        <p>熟練 HTML5 語意化結構、CSS3 響應式佈局與 JavaScript 頁面互動效果。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="social-links">
+                <a href="mailto:hello@example.com"><i class="fa-regular fa-envelope"></i> Email</a>
+                <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+            <div class="copyright">
+                © 2026 李佳麗 • FixFlow
+            </div>
+        </div>
+    </footer>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <span id="modalTech" class="badge"></span>
+            <h3 id="modalTitle"></h3>
+            <p id="modalDesc"></p>
+            <a id="modalLink" href="#" target="_blank" class="btn-outline">
+                查看專案原始碼 / 展示 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
